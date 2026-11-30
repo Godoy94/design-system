@@ -1,0 +1,19 @@
+{
+  "name": "orbe",
+  "private": true,
+  "packageManager": "pnpm@10.33.4",
+  "engines": {
+    "node": "22.x"
+  },
+  "pnpm": {
+    "onlyBuiltDependencies": ["esbuild", "@parcel/watcher", "lmdb", "msgpackr-extract"]
+  },
+  "scripts": {
+    "build:tokens": "pnpm --filter @orbe/tokens build",
+    "test": "pnpm --filter @orbe/tokens build && pnpm -r --if-present test",
+    "build-storybook": "pnpm --filter @orbe/tokens build && pnpm --filter @orbe/react --filter @orbe/vue --filter @orbe/angular build-storybook",
+    "storybook:react": "pnpm --filter @orbe/react storybook",
+    "storybook:vue": "pnpm --filter @orbe/vue storybook",
+    "storybook:angular": "pnpm --filter @orbe/angular storybook"
+  }
+}
