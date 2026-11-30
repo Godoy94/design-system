@@ -1,0 +1,48 @@
+{
+  "name": "@orbe/angular",
+  "version": "0.1.0",
+  "private": true,
+  "engines": {
+    "node": "22.x"
+  },
+  "scripts": {
+    "ng": "ng",
+    "start": "ng serve",
+    "build": "ng build",
+    "test": "pnpm --dir .. --filter @orbe/tokens build && ng test --watch=false",
+    "storybook": "pnpm --dir .. --filter @orbe/tokens build && storybook dev -p 6008",
+    "build-storybook": "pnpm --dir .. --filter @orbe/tokens build && storybook build -o storybook-static"
+  },
+  "dependencies": {
+    "@angular/common": "^22.3.0",
+    "@angular/compiler": "^22.3.0",
+    "@angular/core": "^22.3.0",
+    "@angular/forms": "^22.3.0",
+    "@angular/platform-browser": "^22.3.0",
+    "@angular/router": "^22.3.0",
+    "@fontsource/figtree": "^5.2.8",
+    "@fontsource/fraunces": "^5.2.8",
+    "@orbe/tokens": "workspace:*",
+    "rxjs": "~7.8.0",
+    "tslib": "^2.3.0"
+  },
+  "devDependencies": {
+    "@analogjs/vite-plugin-angular": "^3.0.0",
+    "@angular/build": "^22.3.0",
+    "@angular/cli": "^22.3.0",
+    "@angular/compiler-cli": "^22.3.0",
+    "@storybook/addon-a11y": "10.6.9",
+    "@storybook/addon-docs": "10.6.9",
+    "@storybook/addon-themes": "10.6.9",
+    "@storybook/angular-vite": "10.6.9",
+    "@tailwindcss/postcss": "^4.1.12",
+    "jsdom": "^27.0.0",
+    "postcss": "^8.5.3",
+    "prettier": "^3.8.1",
+    "storybook": "10.6.9",
+    "tailwindcss": "^4.1.12",
+    "typescript": "6.0.3",
+    "vite": "^8.0.0",
+    "vitest": "^5.0.0"
+  }
+}

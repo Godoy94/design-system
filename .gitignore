@@ -1,0 +1,12 @@
+node_modules
+dist
+storybook-static
+coverage
+.angular
+*.log
+.DS_Store
+documentation.json
+.compodoc.lock
+.compodoc.run
+tsconfig.tsbuildinfo
+.vercel
