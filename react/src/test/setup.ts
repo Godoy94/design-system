@@ -4,4 +4,6 @@ import { afterEach } from "vitest";
 
 afterEach(() => {
   cleanup();
+  document.documentElement.classList.remove("dark");
+  document.body.style.overflow = "";
 });

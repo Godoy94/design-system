@@ -225,6 +225,7 @@ export class DropdownMenu {
       event.preventDefault();
       event.stopPropagation();
       this.open.set(false);
+      this.focusTrigger();
       return;
     }
     const next = nextEnabledIndex(this.items(), this.active(), event.key);
@@ -237,5 +238,10 @@ export class DropdownMenu {
     if (item.disabled) return;
     this.selected.emit(item);
     this.open.set(false);
+    this.focusTrigger();
+  }
+
+  private focusTrigger() {
+    this.root()?.nativeElement.querySelector('button')?.focus();
   }
 }

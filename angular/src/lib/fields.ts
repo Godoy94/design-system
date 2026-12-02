@@ -4,17 +4,18 @@ import { Icon } from './icon';
 
 @Component({
   selector: 'ob-input',
+  host: { '[attr.id]': 'null' },
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <div [class]="styles.wrapper">
-      <label [attr.for]="inputId" [class]="styles.label">
+      <label [attr.for]="inputId()" [class]="styles.label">
         {{ label() }}
         @if (required()) {
           <span [class]="styles.required" aria-hidden="true"> *</span>
         }
       </label>
       <input
-        [id]="inputId"
+        [id]="inputId()"
         [name]="name()"
         [attr.type]="type()"
         [class]="styles.control + (error() ? ' ' + styles.controlError : '')"
@@ -27,10 +28,10 @@ import { Icon } from './icon';
         (input)="value.set(asInput($event).value)"
       />
       @if (error()) {
-        <p [id]="errorId" [class]="styles.error" role="alert">{{ error() }}</p>
+        <p [id]="errorId()" [class]="styles.error" role="alert">{{ error() }}</p>
       }
       @if (hint()) {
-        <p [id]="hintId" [class]="styles.hint">{{ hint() }}</p>
+        <p [id]="hintId()" [class]="styles.hint">{{ hint() }}</p>
       }
     </div>
   `,
@@ -47,10 +48,13 @@ export class TextField {
   readonly name = input<string | null>(null);
   readonly id = input<string | null>(null);
   protected readonly styles = field;
-  protected readonly inputId = this.id() ?? uniqueId('input');
-  protected readonly hintId = `${this.inputId}-hint`;
-  protected readonly errorId = `${this.inputId}-error`;
-  protected readonly describedBy = computed(() => joinIds(this.error() ? this.errorId : undefined, this.hint() ? this.hintId : undefined));
+  private readonly generatedId = uniqueId('input');
+  protected readonly inputId = computed(() => this.id() || this.generatedId);
+  protected readonly hintId = computed(() => `${this.inputId()}-hint`);
+  protected readonly errorId = computed(() => `${this.inputId()}-error`);
+  protected readonly describedBy = computed(() =>
+    joinIds(this.error() ? this.errorId() : undefined, this.hint() ? this.hintId() : undefined),
+  );
   protected asInput(event: Event) {
     return event.target as HTMLInputElement;
   }
