@@ -39,7 +39,22 @@ pnpm storybook:angular    # http://localhost:6008
 pnpm build-storybook      # gera storybook-static em cada pacote
 ```
 
-`pnpm test` roda os testes do pacote de tokens e os testes de componente dos três frameworks.
+`pnpm test` roda os testes do pacote de tokens e os testes de componente dos três frameworks. O que cada suíte cobre está na seção [Testes](#testes).
+
+## Testes
+
+Na raiz, `pnpm test` constrói os tokens e roda a suíte dos três frameworks. Dá para rodar um pacote de cada vez:
+
+```bash
+pnpm --filter @orbe/react test
+pnpm --filter @orbe/vue test
+pnpm --filter @orbe/angular test
+pnpm --filter @orbe/tokens test
+```
+
+A suíte entra em cada componente. Ela confere variante e tamanho, o rótulo ligado ao campo, a mensagem de erro com `aria-invalid`, o estado desabilitado e o foco, a abertura e o fechamento do diálogo (Escape, botão de fechar, clique fora e o foco que volta para quem abriu), as setas nas abas e no menu, a validação do formulário, a ordenação e a paginação da tabela, e a troca do tema claro para o escuro pela classe `dark` no `<html>`.
+
+React e Vue usam Vitest com Testing Library. O Vue ainda guarda a suíte original em Vue Test Utils. O Angular usa o builder `ng test`, que roda Vitest com o TestBed. O workflow do GitHub Actions repete a instalação, esses testes e o build de cada pacote, inclusive o `build-storybook`.
 
 ## Como os tokens são compartilhados
 
@@ -74,7 +89,7 @@ Ative a opção de incluir arquivos fora do Root Directory. O build precisa do `
 | Eventos | `output()` e o output do `model()`, como `valueChange` e `openChange` | Callbacks `onClick` e `onChange` | `defineEmits`, como `click` e `update:modelValue` |
 | Conteúdo | `ng-content` e subcomponentes (`ob-card-title`, `[obModalFooter]`) | `children` e composição (`CardTitle`, prop `footer`) | `<slot>` e slots nomeados (`#title`, `#footer`) |
 | Toasts | `ToastService` com `providedIn: 'root'` | `ToastProvider` e `useToast` | `useToast` com um `ref` de módulo |
-| Testes | Vitest pelo builder `@angular/build:unit-test` e TestBed | Vitest e Testing Library | Vitest e `@vue/test-utils` |
+| Testes | Vitest pelo builder `@angular/build:unit-test` e TestBed | Vitest e Testing Library | Vitest, Testing Library e Vue Test Utils |
 | Estilo | Classes Tailwind vindas de `@orbe/tokens` | As mesmas classes | As mesmas classes |
 
 O elemento hospedeiro do Angular envolve o controle. Folhas como `ob-button` e `ob-badge` usam `display: contents`, então o botão ou o selo nativo é que recebe as classes. React e Vue renderizam o elemento nativo como raiz do componente.

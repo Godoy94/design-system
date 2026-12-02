@@ -1,0 +1,49 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  check:
+    name: ${{ matrix.name }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: Tokens
+            package: "@orbe/tokens"
+            storybook: false
+            app: false
+          - name: React
+            package: "@orbe/react"
+            storybook: true
+            app: false
+          - name: Vue
+            package: "@orbe/vue"
+            storybook: true
+            app: false
+          - name: Angular
+            package: "@orbe/angular"
+            storybook: true
+            app: true
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10.33.4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - name: Instalar
+        run: pnpm install --frozen-lockfile
+      - name: Testes
+        run: pnpm --filter ${{ matrix.package }} test
+      - name: Build da aplicação
+        if: matrix.app
+        run: pnpm --filter ${{ matrix.package }} build
+      - name: Build do Storybook
+        if: matrix.storybook
+        run: pnpm --filter ${{ matrix.package }} build-storybook
